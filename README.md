@@ -18,7 +18,7 @@
 | Git | GitHub の一覧の追加と更新(Claude Code が使う) | 必須 | `git --version` | https://git-scm.com/downloads |
 | Claude Code(`claude` コマンド) | プラグインの追加と利用 | 必須 | `claude --version` | https://code.claude.com/docs/en/setup |
 
-このリポジトリのプラグインは、ほかに追加のソフトを使いません。スクリプトを持つプラグインは Python にそろえ、その README に前提として書きます。Python がないときは、スキルが入手先(https://www.python.org/downloads/)を案内して止まり、勝手にインストールしません。入れた後はアプリや端末を開き直してください。各プラグインの `README.md` にも書いています。
+このリポジトリのプラグインは、ほかに追加のソフトを使いません。スクリプトを持つプラグインは Python にそろえ、その README に前提として書きます。Python がないときは、スキルが入手先(<https://www.python.org/downloads/>)を案内して止まり、勝手にインストールしません。入れた後はアプリや端末を開き直してください。各プラグインの `README.md` にも書いています。
 
 ## 使い方
 clone は要りません。Claude Code に GitHub のリポジトリを一覧(marketplace)として追加します。コマンドは Windows(PowerShell)、macOS(zsh)、Linux(bash)で同じです。ユーザー設定(`~/.claude`)が変わります。
@@ -80,7 +80,7 @@ claude plugin marketplace add ./
 このフォルダがプラグインの読み込み元になります。移動や削除の前に一覧を外します。編集を取り込むときは、上の「更新」を実行します。インストールせずに試す場合は `claude --plugin-dir ./plugins/<plugin-name>` を使います。
 
 ## 確認した範囲
-手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除は、Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って試しました。**GitHub からの追加と更新、macOS と Linux、`disable` と `enable`、`/plugin` での操作、デスクトップアプリで読み込まれることは未確認です。**
+Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って確かめました。手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除と、GitHub からの追加、3つのプラグインのインストール、一覧の更新は動きました。**GitHub から入れたプラグインの `plugin update`、macOS と Linux、`disable` と `enable`、`/plugin` での操作、デスクトップアプリで読み込まれることは未確認です。**
 
 ## 構成
 区分は、標準(公式の仕様にある)、慣例(広く使う名前)、独自(このリポジトリで決めた)です。

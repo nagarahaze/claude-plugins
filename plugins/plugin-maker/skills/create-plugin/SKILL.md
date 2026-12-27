@@ -35,7 +35,7 @@ description: 自分の決まりに沿った Claude Code のプラグインを、
 - 手作業の手順は各環境の標準シェル(Windows は PowerShell、macOS は zsh、Linux は bash)を土台にし、追加の道具は必要な場合だけ使う。
 - **前提ソフトを明記する。** ひな形の `README.md` の表に、名前、何に使うか、必須か特定の機能だけか、環境、有無の確認コマンド、公式の入手先を書く。無いときは入手先を案内し、勝手にインストールしない。
 - 使っていない道具は書かない。試していない環境は「未確認」と書く。
-- Python などを使うスキルは、手順の最初に有無を確認する。Python の場合: 確認は Windows が `py --version` か `python --version`、macOS と Linux が `python3 --version` か `python --version`。どれもバージョンが表示されなければ「ない」と扱う。ないときは公式の入手先(https://www.python.org/downloads/)を案内して Python を使う作業を止め、勝手にインストールせず、別の言語で書き直さない。利用者が入れた後はアプリや端末を開き直してもらって再確認する。Python を使わない作業は続けてよい。この内容はスキルの手順に書く。フックで Python を使うプラグインも、確認はスキルの手順で行う。
+- Python などを使うスキルは、手順の最初に有無を確認する。Python の場合: 確認は Windows が `py --version` か `python --version`、macOS と Linux が `python3 --version` か `python --version`。どれもバージョンが表示されなければ「ない」と扱う。ないときは公式の入手先(<https://www.python.org/downloads/>)を案内して Python を使う作業を止め、勝手にインストールせず、別の言語で書き直さない。利用者が入れた後はアプリや端末を開き直してもらって再確認する。Python を使わない作業は続けてよい。この内容はスキルの手順に書く。フックで Python を使うプラグインも、確認はスキルの手順で行う。
 - `hooks/` は、そのプラグインの作業に必要なときだけ作る。
 - 他のプラグインがなくても動くようにする。
 - スキルに Web を参照させるときは、条件、URL と節、止める目安を書き、`references/` に要点があれば先に使う。
