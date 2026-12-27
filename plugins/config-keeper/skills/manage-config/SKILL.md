@@ -24,14 +24,14 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | 各プロジェクト | `.claude/` | そのプロジェクト固有の決まり、スキル、設定 |
 | 各プロジェクト | `references/` | そのプロジェクトの資料 |
 
-共通の2つは `~/Documents/Claude/Projects/` の下の同じ名前のフォルダに置く。`~/.claude` は Claude の読み込み場所で、リポジトリにしない。プロジェクトのひな形は `claude-rules` の `assets/project/`。フォルダの構成と名前は [references/structure.md](references/structure.md)。GitHub のリポジトリの作成は、頼まれるまでしない。
+共通の2つは `~/Documents/Claude/Projects/` の下の同じ名前のフォルダに置く。`~/.claude` は Claude の読み込み場所で、リポジトリにしない。自分だけの情報や決まりは `~/Documents/Claude/Local/` に置く。プロジェクトのひな形は `claude-rules` の `assets/project/`。フォルダの構成と名前は [references/structure.md](references/structure.md)。GitHub のリポジトリの作成は、頼まれるまでしない。
 
 共通の決まりのリポジトリ(`claude-rules`)がない環境では、共通の決まりは `~/.claude/CLAUDE.md` に直接書き、ひな形や資料の置き場は利用者に確かめる。
 
 ## どこに書くか
 | 種類 | 共通の置き場所 | プロジェクトの置き場所 | 書くこと | 作る時 |
 | --- | --- | --- | --- | --- |
-| `CLAUDE.md` | `claude-rules` の `user/CLAUDE.md`(`~/.claude/CLAUDE.md` から1行で読み込む) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
+| `CLAUDE.md` | `claude-rules` の `user/CLAUDE.md`(`~/.claude/CLAUDE.md` から `@` の行で読み込む) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
 | rules(`paths` なし) | 使わない | 使わない | (`CLAUDE.md` に書く) | 作らない |
 | rules(`paths` あり) | 作らない | `.claude/rules/<テーマ>.md` | 特定のファイルだけの決まり | その種類のファイルで注意が必要なとき |
 | skills | プラグインにする(`~/.claude/skills` は使わない) | `.claude/skills/<name>/` | 繰り返す手順 | 同じ手順を2回頼んだとき |

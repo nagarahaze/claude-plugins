@@ -1,10 +1,11 @@
 # 作る、直す、共通化する、片付ける
 
 ## 共通の決まりの読み込み
-共通の決まりを `claude-rules` で管理している場合、`~/.claude/CLAUDE.md` に次の1行を書く(パスは置き場所に合わせる)。自分だけの決まりや情報は、その下に書く(ひな形は `claude-rules` の `assets/user/CLAUDE.md`)。管理していない場合は、決まりを直接書く。
+共通の決まりを `claude-rules` で管理している場合、`~/.claude/CLAUDE.md` に次の2行を書く(パスは置き場所に合わせる)。自分だけの決まりや情報は `~/Documents/Claude/Local/` のファイルに書き、無ければ作る(ひな形は `claude-rules` の `assets/user/` と `assets/local/`)。管理していない場合は、決まりを直接書く。
 
 ```
 @~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md
+@~/Documents/Claude/Local/個人の決まり.md
 ```
 
 ## 作る

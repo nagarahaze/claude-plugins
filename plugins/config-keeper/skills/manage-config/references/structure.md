@@ -99,6 +99,9 @@
 
 このほかに、会話の記録やキャッシュなど、アプリが作るファイルがある。
 
+## 自分だけのフォルダ(`~/Documents/Claude/Local/`)
+区分は独自。自分だけの情報や決まりを置き、どのリポジトリにも入れない。`~/.claude/CLAUDE.md` から `@` で読み込む。無い環境では作る。
+
 ## 共通の決まりのリポジトリ(`claude-rules`、使う場合)
 構成の正本はそのリポジトリの `README.md`。ここは置き場所を決めるための要約。
 
@@ -108,6 +111,7 @@
 | `user/CLAUDE.md` | 独自 | 共通の決まり(`~/.claude/CLAUDE.md` から読み込む) |
 | `assets/project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | `assets/user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
+| `assets/local/` | 独自 | `~/Documents/Claude/Local/` へ写すひな形 |
 | `references/` | 独自 | 決めた理由などの資料 |
 
 ## 独自の名前を足す条件
