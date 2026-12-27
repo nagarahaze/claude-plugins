@@ -1,0 +1,5 @@
+{
+  "name": "config-keeper",
+  "description": "rules、skills、plugins、hooks、settings の置き場所と管理の決まりに沿って、追加・変更・点検する",
+  "author": { "name": "nagarahaze" }
+}

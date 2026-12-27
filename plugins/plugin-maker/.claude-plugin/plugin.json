@@ -1,0 +1,5 @@
+{
+  "name": "plugin-maker",
+  "description": "自分の決まりに沿ったプラグインを、ひな形から作る",
+  "author": { "name": "nagarahaze" }
+}

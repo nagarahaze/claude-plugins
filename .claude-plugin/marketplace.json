@@ -1,0 +1,24 @@
+{
+  "name": "work-plugins",
+  "description": "作業用のローカルプラグイン",
+  "owner": {
+    "name": "nagarahaze"
+  },
+  "plugins": [
+    {
+      "name": "config-keeper",
+      "source": "./plugins/config-keeper",
+      "description": "rules、skills、plugins などを決まりに沿って管理する"
+    },
+    {
+      "name": "dev-flow",
+      "source": "./plugins/dev-flow",
+      "description": "開発の流れ(質問、仕様、分割、検査)を進める"
+    },
+    {
+      "name": "plugin-maker",
+      "source": "./plugins/plugin-maker",
+      "description": "自分の決まりに沿ったプラグインを作る"
+    }
+  ]
+}

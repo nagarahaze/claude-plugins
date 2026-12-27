@@ -1,0 +1,5 @@
+{
+  "name": "plugin-template",
+  "description": "このプラグインが扱う作業分野を1行で書く",
+  "author": { "name": "<作者名>" }
+}
