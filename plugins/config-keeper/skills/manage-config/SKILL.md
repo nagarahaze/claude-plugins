@@ -24,7 +24,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | 各プロジェクト | `.claude/` | そのプロジェクト固有の決まり、スキル、設定 |
 | 各プロジェクト | `references/` | そのプロジェクトの資料 |
 
-共通の2つは `~/Documents/Claude/Projects/` の下の同じ名前のフォルダに置く。`~/.claude` は Claude の読み込み場所で、リポジトリにしない。自分だけの情報や決まりは `~/Documents/Claude/Local/` に置く。プロジェクトのひな形は `claude-rules` の `assets/project/`。フォルダの構成と名前は [references/structure.md](references/structure.md)。GitHub のリポジトリの作成は、頼まれるまでしない。
+共通の2つは `~/Documents/Claude/Projects/` の下の同じ名前のフォルダに置く。`~/.claude` は Claude の読み込み場所で、リポジトリにしない。セキュリティに関わる情報(ユーザーID、パスワード、サーバーの接続先など)で Git で管理できないものと、その PC だけの事情は `~/Documents/Claude/Local/` に置く(それ以外の決まりは Git で管理する)。プロジェクトのひな形は `claude-rules` の `assets/project/`。フォルダの構成と名前は [references/structure.md](references/structure.md)。GitHub のリポジトリの作成は、頼まれるまでしない。
 
 共通の決まりのリポジトリ(`claude-rules`)がない環境では、共通の決まりは `~/.claude/CLAUDE.md` に直接書き、ひな形や資料の置き場は利用者に確かめる。
 
