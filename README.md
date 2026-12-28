@@ -10,6 +10,8 @@
 | `plugin-maker` | 決まりに沿ったプラグインを作る |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
+![全体図。Claude が読むファイルと、~/.claude、claude-rules、claude-plugins の関係](references/overview.png)
+
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
 
@@ -22,6 +24,8 @@
 
 ## 使い方
 clone は要りません。Claude Code に GitHub のリポジトリを一覧(marketplace)として追加します。コマンドは Windows(PowerShell)、macOS(zsh)、Linux(bash)で同じです。ユーザー設定(`~/.claude`)が変わります。
+
+追加と更新で認証が必要な場合は、先に GitHub の認証を済ませます。HTTPS なら `gh auth login` と `gh auth setup-git`([GitHub CLI](https://cli.github.com/))、SSH ならパスフレーズの入力なしで使える鍵を用意します。自動更新も、保存した同じ認証を使います。
 
 `claude` が見つからない場合は、`claude` の代わりに次を入力します。
 
@@ -51,6 +55,12 @@ clone は要りません。Claude Code に GitHub のリポジトリを一覧(ma
    ```
 
 ターミナルの Claude Code の中では、`/plugin marketplace add nagarahaze/claude-plugins`、`/plugin install <name>@work-plugins` でも同じ操作ができます。
+
+### いつ読まれるか
+| 時期 | 読まれるもの |
+| --- | --- |
+| セッションの開始時 | 有効なプラグインの、スキルの名前と説明 |
+| スキルを使うとき | `SKILL.md` の本文。続けて、必要な `references/` と `assets/` |
 
 ### 更新
 ```
@@ -89,6 +99,7 @@ Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って
 | --- | --- | --- |
 | `.claude-plugin/marketplace.json` | 標準 | プラグインの一覧(名前 `work-plugins`) |
 | `plugins/<name>/` | 慣例 | プラグイン本体 |
+| `references/` | 独自 | 資料。`overview.png` は全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |

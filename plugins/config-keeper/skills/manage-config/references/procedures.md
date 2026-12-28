@@ -30,5 +30,5 @@
 ## プラグインの追加と使い始め
 1. `plugins/<plugin-name>/` に作り、`marketplace.json` の `plugins` に追記する。
 2. `claude plugin validate ./plugins/<plugin-name>` と `claude plugin validate .` を実行する。
-3. 使い始めるとき(ユーザー設定が変わる): 一覧を追加し(公開したリポジトリは `claude plugin marketplace add nagarahaze/claude-plugins`、手元で開発中は `claude plugin marketplace add ./`)、 `claude plugin install <plugin-name>@work-plugins`
+3. 使い始めるとき(ユーザー設定が変わる): 一覧を追加し(GitHub のリポジトリは `claude plugin marketplace add nagarahaze/claude-plugins`、手元で開発中は `claude plugin marketplace add ./`)、 `claude plugin install <plugin-name>@work-plugins`
 4. 全体で有効にするのは汎用のものだけ。分野別は使うプロジェクトの `.claude/settings.json` で有効にする。
