@@ -61,7 +61,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 
 ## 守ること
 - 今の作業だけの指示は、ルール、スキル、自動メモリに書かない。
-- `~/.claude/CLAUDE.md` と `~/.claude/rules/` には決まりを置かない。
+- `~/.claude/CLAUDE.md` には、プロジェクトが無いチャットやセッションにも要る最小限の共通の決まりだけを置く。claude.ai の指示欄も同じ内容にする。指示欄は利用者が貼るので、変えたら全文を渡す。`~/.claude/rules/` には置かない。
 - PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。秘密の値は書かない([references/git-and-secrets.md](references/git-and-secrets.md))。
 - 正本は1か所。共通の決まりをプロジェクトの `CLAUDE.md` に書き写さない。違う扱いは「このプロジェクトでは〜」と書く。
 - 共通の決まりは rules のフォルダごとプロジェクトへ写す。直すのは正本で、直したら写し直す。
