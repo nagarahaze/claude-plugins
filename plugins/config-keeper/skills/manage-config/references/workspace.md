@@ -10,28 +10,33 @@ Claude Code の動きは 2026-12-31 に公式ドキュメント([cloud-environme
 - 規約や法律に反する疑いのあることはしない。
 
 ## プロジェクト
+- claude.ai のプロジェクトは目的ごとに1つ作り、必要なリポジトリを追加する。
 - 1つのプロジェクトは、複数のリポジトリを持てる。リポジトリごとに `CLAUDE.md` と `.claude/` を持つ。
 - claude.ai のプロジェクトは1人用。指示(project instructions)と共有メモリは、そのプロジェクトのスレッドだけに効く。複数のリポジトリや別のプロジェクトで守る決まりは、リポジトリに置く。
 
 ## リポジトリ
+- 成果物ごとに1つ作る。名前は半角英小文字とハイフン。
 - 正本は GitHub。公開範囲、入れないもの、push 前の確認は [git-and-secrets.md](git-and-secrets.md)。
-- Claude Code (Cloud) に届けるものは commit して push する。
+- commit は Claude が作業の区切りで行う。push と PR の作成は依頼か確認の後に行う。
+- Claude Code (Cloud) の作業と、共通の決まりのリポジトリの変更は PR にする。手元の小さな修正は main に commit する。
+- Claude Code (Cloud) に届けるものは push する。
 - `CLAUDE.local.md` と `.claude/settings.local.json` は commit しない。
 
 ## セッション
+- 1つの作業につき1つのセッションを使う。
 - 指示ファイルとプラグインを直したら、新しいセッションで確かめる。
 - Claude Code (Local) で同じリポジトリを並行して直すときは、worktree を分ける(`claude --worktree <名前>`、デスクトップアプリは並行セッション)。新しい worktree は、既定ではリポジトリの既定ブランチから作られる。
 - claude.ai のプロジェクトのスレッドは、それぞれ別のセッションで、会話の文脈を持ち越さない。引き継ぐ内容は、リポジトリのファイル、Issue、PR に残す。
 
 ## 作業フォルダ
-- リポジトリは `~/Claude/Projects/` の下に置く。
+- リポジトリは `~/Claude/Projects/` の下に並べて置く。
 - Claude Code (Local) は、作業フォルダとその親の `CLAUDE.md` を開始時に読む。下の階層の `CLAUDE.md` と `.claude/rules/` は、その階層のファイルを読み書きしたときに読む。
 - 共有の `.claude/settings.json` は、開いた作業フォルダのものだけが読まれる。hooks や権限を効かせるリポジトリは、そのフォルダを開く。
 - `--add-dir` で足したフォルダの指示ファイルは、既定では読まれない。
 
 ## ルール
 - 置き場所と書き方は `SKILL.md` の表と [writing.md](writing.md)、写し方は [procedures.md](procedures.md) の「共通の決まりを写す」。
-- 使う分類だけを写す。写したファイルは直接編集しない。
+- 分類は内容ごとに分け、必要になったら足す。使う分類だけを写す。写したファイルは直接編集しない。
 - 写しを更新するときは、`claude-rules` の最新を取り込み、そのリポジトリのブランチか PR で分類のフォルダを写し直す。
 - 決まりを直すときは、`claude-rules` を含むセッションで `claude-rules` の側を直し、その後で写し直す。
 - あるリポジトリだけの決まりは、複数のリポジトリを同じセッションで扱っても取り違えないように、対象のリポジトリを文に書くか、`paths` で限る。

@@ -14,7 +14,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 4. [references/procedures.md](references/procedures.md) の手順で、追加・変更・共通化・片付けをする。名前や書き方は [references/writing.md](references/writing.md)、Git や公開に関わるときは [references/git-and-secrets.md](references/git-and-secrets.md) を読む。
 5. 何をどこに書いたか、適用範囲と期間の判断、未確認のことを伝える。
 
-インストール、ユーザー設定(`~/.claude`)の変更、commit、push、削除は、頼まれるまでしない。
+インストール、ユーザー設定(`~/.claude`)の変更、push、削除は、頼まれるまでしない。commit は作業の区切りで行う。
 
 ## 書き残すかと適用範囲
 | 期間 \ 適用範囲 | 汎用 | 固有 |
@@ -38,8 +38,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | --- | --- | --- |
 | `claude-plugins`(共通) | `plugins/` | プラグイン本体 |
 | `claude-plugins`(共通) | `.claude-plugin/marketplace.json` | プラグインの一覧 |
-| `claude-rules`(共通) | `rules/common/` | すべてのプロジェクトへ写す決まり |
-| `claude-rules`(共通) | `rules/<分類>/` | テーマ別の共通の決まり |
+| `claude-rules`(共通) | `rules/<分類>/` | 内容ごとの共通の決まり。使う分類だけをプロジェクトへ写す |
 | `claude-rules`(共通) | `references/` | 決めた理由などの資料 |
 | 各プロジェクト | `.claude/` | そのプロジェクト固有の決まり、スキル、設定 |
 | 各プロジェクト | `references/` | そのプロジェクトの資料 |
@@ -51,9 +50,9 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 ## どこに書くか
 | 種類 | 共通の置き場所 | プロジェクトの置き場所 | 書くこと | 作る時 |
 | --- | --- | --- | --- | --- |
-| どのプロジェクトでも守る決まり | `claude-rules` の `rules/common/`(各プロジェクトへ写す) | `.claude/rules/<持ち主>/<リポジトリ名>/common/`(写し) | すべての作業で守る短い決まり | 毎回同じことを伝えたとき |
+| 共通の決まり | `claude-rules` の `rules/<分類>/`(使うプロジェクトへ写す) | `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | 別のプロジェクトでも守る決まり | 毎回同じことを伝えたとき |
 | 常の固有の決まり | なし(ひな形は [assets/project/CLAUDE.md](assets/project/CLAUDE.md)) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、このプロジェクトだけの決まり | 毎回同じことを伝えたとき |
-| rules | `claude-rules` の `rules/<分類>/`(写す元) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
+| 固有の rules | なし | `.claude/rules/<テーマ>.md` | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
 | skills | プラグインにする(claude.ai に追加すると、Claude Code (Local) と (Cloud) へ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
 | plugins | `claude-plugins` の `plugins/` | 有効化は `.claude/settings.json` | 共通で使うスキルや hooks | 汎用のスキルや hooks を置くとき |
 | サブエージェント、出力スタイル、ワークフロー、配色テーマ | プラグインにする | `.claude/agents/` `.claude/output-styles/` `.claude/workflows/`(配色テーマはプラグインだけで持つ) | 役割を任せる、回答の形式を変える、多数のサブエージェントを回す、配色。書き方は [references/writing.md](references/writing.md) | スキルでは足りないとき |

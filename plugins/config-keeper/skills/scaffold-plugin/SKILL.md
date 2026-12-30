@@ -11,7 +11,7 @@ description: 新しいプラグインや、プラグインの中の新しいス�
 3. 既存のプラグインにスキルを足すときは、そのプラグインの README の表と、必要なら説明文を直す。新しいプラグインのときは、リポジトリの README にプラグインの表があれば足し、`.claude-plugin/marketplace.json` があれば `plugins` に追記する: `{ "name": "<plugin-name>", "source": "./plugins/<plugin-name>", "description": "..." }`
 4. `claude plugin validate ./plugins/<plugin-name>` を実行し、`marketplace.json` があれば `claude plugin validate .` も実行する。エラーは直す。実行できないときは、できなかったと伝える。
 5. スクリプトを作ったら、小さいサンプルで一度実行して確かめる。実行できないときは、未確認として伝える。
-6. 作ったファイル、確認したこと、未確認のことを伝える。インストール、ユーザー設定の変更、commit、push は頼まれるまでしない。
+6. 作ったファイル、確認したこと、未確認のことを伝える。インストール、ユーザー設定の変更、push は頼まれるまでしない。
 
 ## 決まり
 作る前に次の2つを読み、従う。
