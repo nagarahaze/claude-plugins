@@ -36,7 +36,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | --- | --- | --- |
 | `claude-plugins`(共通) | `plugins/` | プラグイン本体 |
 | `claude-plugins`(共通) | `.claude-plugin/marketplace.json` | プラグインの一覧 |
-| `claude-rules`(共通) | `user/` | 共通の決まり |
+| `claude-rules`(共通) | `user/` | すべての作業で守る必要最低限の決まり |
 | `claude-rules`(共通) | `rules/<分類>/` | テーマ別の共通の決まり |
 | `claude-rules`(共通) | `assets/` | ひな形 |
 | `claude-rules`(共通) | `references/` | 決めた理由などの資料 |
@@ -50,9 +50,9 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 ## どこに書くか
 | 種類 | 共通の置き場所 | プロジェクトの置き場所 | 書くこと | 作る時 |
 | --- | --- | --- | --- | --- |
-| 常の短い決まり | `claude-rules` の `user/instructions.md`(claude.ai の指示欄に貼る。Claude Code は `user/CLAUDE.md` から `@` で取り込む) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
-| Claude Code だけの共通の決まり | `claude-rules` の `user/CLAUDE.md`(`~/.claude/CLAUDE.md` から `@` の行で読み込む) | `<プロジェクト>/CLAUDE.md` | 手元の PC の操作に関わる決まり | 毎回同じことを伝えたとき |
-| rules | `claude-rules` の `rules/<分類>/`(使う分類だけを `~/.claude/rules/` へリンク) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
+| すべての作業で守る必要最低限の決まり | `claude-rules` の `user/instructions.md`(claude.ai の指示欄に貼り、`~/.claude/CLAUDE.md` が `@` で読み込む。原則変えない) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
+| どのプロジェクトにも入れる作業の決まり | `claude-rules` の `assets/project/CLAUDE.md`(新しいプロジェクトのひな形) | `<プロジェクト>/CLAUDE.md` | プロジェクトのフォルダでの作業に関わる決まり | 新しいプロジェクトでも同じように守らせたいとき |
+| rules | `claude-rules` の `rules/<分類>/`(写す元) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
 | skills | プラグインにする(claude.ai に追加すると、ローカルとクラウドへ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
 | plugins | `claude-plugins` の `plugins/` | 有効化は `.claude/settings.json` | 共通で使うスキルや hooks | 汎用のスキルや hooks を置くとき |
 | サブエージェント、出力スタイル、ワークフロー、配色テーマ | プラグインにする | `.claude/agents/` `.claude/output-styles/` `.claude/workflows/`(配色テーマはプラグインだけで持つ) | 役割を任せる、回答の形式を変える、多数のサブエージェントを回す、配色。書き方は [references/writing.md](references/writing.md) | スキルでは足りないとき |
@@ -60,6 +60,9 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | 決めた理由 | `claude-rules` の `references/` | `references/` | 決めた理由。rules には結論だけ(経緯は Git の履歴か作業用のメモ) | 方針を決めたとき |
 
 ## 守ること
+- 今の作業だけの指示は、ルール、スキル、自動メモリに書かない。
+- `~/.claude/rules/` には rules を置かない。
+- PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。秘密の値は書かない([references/git-and-secrets.md](references/git-and-secrets.md))。
 - 正本は1か所。共通の決まりをプロジェクトの `CLAUDE.md` に書き写さない。違う扱いは「このプロジェクトでは〜」と書く。
 - プロジェクトに写す共通の決まりは rules の分類だけで、フォルダごと写す。直すのは正本で、直したら写し直す。
 - `user/instructions.md` を直したら、claude.ai の指示欄へ貼り直すよう利用者に伝える。

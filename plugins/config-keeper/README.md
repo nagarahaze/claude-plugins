@@ -6,9 +6,8 @@ Claude への指示(rules、skills、plugins、hooks、settings)を、決まり�
 | ソフト | 何に使うか | 区分 | 有無の確認(全環境共通) | 入手先 |
 | --- | --- | --- | --- | --- |
 | Claude Code | このプラグインを動かす | 必須 | `claude --version` | https://code.claude.com/docs/en/setup |
-| Python | `audit-config` の rules の重複確認 | その機能だけ | Windows は `py --version` か `python --version`、macOS と Linux は `python3 --version` か `python --version` | https://www.python.org/downloads/ |
 
-追加のライブラリは要りません。作ったプラグインにスクリプトやフックを入れる場合は、そのプラグインの README に前提ソフトを書きます。スクリプトは Python(<https://www.python.org/downloads/>)にそろえます。ひな形の `example-skill` がその例です。Python がないときは入手先を案内し、Python を使う作業を止めます(`audit-config` は重複確認を「未確認」にして、ほかの点検を続けます)。入れた後はアプリや端末を開き直します。
+追加のソフトは要りません。作ったプラグインにスクリプトやフックを入れる場合は、そのプラグインの README に前提ソフトを書きます。スクリプトは Python(<https://www.python.org/downloads/>)にそろえます。ひな形の `example-skill` がその例です。Python がないときは入手先を案内し、Python を使う作業を止めます。入れた後はアプリや端末を開き直します。
 
 ## 使い方
 | スキル | 使う場面 |
