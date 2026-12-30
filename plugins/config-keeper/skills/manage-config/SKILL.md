@@ -38,20 +38,19 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | `claude-plugins`(共通) | `.claude-plugin/marketplace.json` | プラグインの一覧 |
 | `claude-rules`(共通) | `rules/common/` | すべてのプロジェクトへ写す決まり |
 | `claude-rules`(共通) | `rules/<分類>/` | テーマ別の共通の決まり |
-| `claude-rules`(共通) | `assets/` | ひな形 |
 | `claude-rules`(共通) | `references/` | 決めた理由などの資料 |
 | 各プロジェクト | `.claude/` | そのプロジェクト固有の決まり、スキル、設定 |
 | 各プロジェクト | `references/` | そのプロジェクトの資料 |
 
 - フォルダの構成と名前は [references/structure.md](references/structure.md)。リポジトリに入れないものと `~/.claude` の扱いは [references/git-and-secrets.md](references/git-and-secrets.md)。
-- 共通の決まりのリポジトリ(`claude-rules`)がない環境では、決まりはそのプロジェクトの `CLAUDE.md` か `.claude/rules/` に書き、ひな形や資料の置き場は利用者に確かめる。
+- 共通の決まりのリポジトリ(`claude-rules`)がない環境では、決まりはそのプロジェクトの `CLAUDE.md` か `.claude/rules/` に書き、資料の置き場は利用者に確かめる。
 - GitHub のリポジトリの作成は、頼まれるまでしない。
 
 ## どこに書くか
 | 種類 | 共通の置き場所 | プロジェクトの置き場所 | 書くこと | 作る時 |
 | --- | --- | --- | --- | --- |
 | どのプロジェクトでも守る決まり | `claude-rules` の `rules/common/`(各プロジェクトへ写す) | `.claude/rules/<持ち主>/<リポジトリ名>/common/`(写し) | すべての作業で守る短い決まり | 毎回同じことを伝えたとき |
-| 常の固有の決まり | なし | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、このプロジェクトだけの決まり | 毎回同じことを伝えたとき |
+| 常の固有の決まり | なし(ひな形は [assets/project/CLAUDE.md](assets/project/CLAUDE.md)) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、このプロジェクトだけの決まり | 毎回同じことを伝えたとき |
 | rules | `claude-rules` の `rules/<分類>/`(写す元) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
 | skills | プラグインにする(claude.ai に追加すると、ローカルとクラウドへ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
 | plugins | `claude-plugins` の `plugins/` | 有効化は `.claude/settings.json` | 共通で使うスキルや hooks | 汎用のスキルや hooks を置くとき |

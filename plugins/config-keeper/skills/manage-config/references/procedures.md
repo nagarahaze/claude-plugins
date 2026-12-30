@@ -5,6 +5,9 @@
 
 PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。
 
+## プロジェクトの CLAUDE.md を作る
+`CLAUDE.md` が無いプロジェクトには、ひな形 [assets/project/CLAUDE.md](../assets/project/CLAUDE.md) を写し、そのプロジェクト固有の内容に書き換える。すでにある場合は上書きしない。
+
 ## claude.ai で使う
 プラグインは claude.ai の「Customize」→「Plugins」で `claude-plugins` をマーケットプレイスとして追加する。手順は各リポジトリの README。
 
