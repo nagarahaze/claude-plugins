@@ -1,11 +1,15 @@
 # Git、公開、秘密情報
 
 - 共通で使うもののリポジトリ(`claude-plugins`、`claude-rules` など)、各プロジェクト、ノートの保管庫は、別々のリポジトリにする。新しく作るプロジェクトとノートの保管庫は非公開にする。プロジェクト固有のものは共通の2つに入れない。`~/.claude` はリポジトリにしない。
-- リポジトリの公開範囲を広げるのは、本人が明示したときだけ。広げる前に、全ブランチの履歴の中身と作者情報を確かめる。公開できないものがあれば、確認したファイルだけを履歴のない新しいリポジトリに写す。push とアップロードは依頼されたときだけ。
+- リポジトリの公開範囲を広げるのは、本人が明示したときだけ。広げる前に、全ブランチの履歴の中身と作者情報を確かめる。公開できないものがあれば、確認したファイルだけを履歴のない新しいリポジトリに写す。push とアップロードは依頼か確認の後に行う。
 - どのリポジトリにも上げないもの: トークン、パスワード、API キー、秘密鍵、モデルファイル、50MB 超のファイル、端末固有のパスやユーザー名、セキュリティ上の問題になる情報(内部の URL、端末や保護の設定)、他人の著作物(利用条件で認められているものは、条件を守って入れる)。
 - 個人情報(氏名、メールアドレス、住所、予定、個人の記録)は入れない。どうしても要る場合は、必要かを検討し、本人に確認してから入れる。
 - 確かめる対象は、ファイルの中身、画像、ファイル名、commit の履歴と作者情報。
-- アプリやスクリプトが読み込む API キーは、そのプロジェクトの `.env`(Git に入れない)に置く。rules、スキル、プラグインに書かない。秘密情報を上げてしまったら無効化する。
+- アプリやスクリプトが読み込む API キーは、そのプロジェクトの `.env`(Git に入れない)に置く。rules、スキル、プラグインに書かない。秘密の値は表示せずに確かめる。
+- 秘密情報が commit や公開先に入ったら、すぐ利用者に知らせ、最初に値を無効化して作り直す。履歴の書き換え(`git filter-repo` と force push)は確認の後に行う。clone、fork、GitHub のキャッシュには残る([公式](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository))。
+- commit の作者と committer のメールは noreply アドレスにする。自分の commit には GitHub の Email 設定の「Keep my email addresses private」と「Block command line pushes that expose my email」を使う。過去の commit は変わらない([公式](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address))。
+- public のリポジトリでは GitHub の secret scanning が無料で自動的に動く([公式](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning))。個人情報は検査して確かめる。push が検出で止まったら、bypass せずに値を取り除く。
+- private から public にすると、履歴に加えて Actions の実行履歴とログも公開される。先に確かめる([公式](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility))。
 - `.gitignore` の最低限: `.env*`(`.env.example` は除く)、`mcp.json`、`*.local.*`、`.venv/`、`node_modules/`、`build/`、`.cache/`、`_work/`、`_retired/`、`*.log`
 - 改行コードは `.gitattributes` で固定する。
 - **push の前に毎回**、対象ファイルの一覧と検査結果(秘密情報、個人情報、パス、作者情報)を利用者に示して確認を取る。検査結果には値を書き写さず、場所と種類だけを書く。
