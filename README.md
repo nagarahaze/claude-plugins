@@ -6,11 +6,10 @@
 
 | プラグイン | 内容 |
 | --- | --- |
-| `config-keeper` | rules、skills、plugins などの管理と点検 |
-| `plugin-maker` | 決まりに沿ったプラグインを作る |
+| `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。Claude が読むファイルの場所と読まれる時期、claude-rules、claude-plugins との関係](references/overview.svg)
+![全体図。Claude が読むファイルの場所と、claude-rules、claude-plugins との関係](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -41,20 +40,17 @@ clone は要りません。Claude Code に GitHub のリポジトリを一覧(ma
    SSH の接続エラーが出る場合は、`https://github.com/nagarahaze/claude-plugins.git` を指定します。
 2. 使うプラグインを入れます。
    ```
-   claude plugin install config-keeper@work-plugins
+   claude plugin install config-keeper@nagarahaze-plugins
    ```
    ```
-   claude plugin install plugin-maker@work-plugins
+   claude plugin install dev-flow@nagarahaze-plugins
    ```
-   ```
-   claude plugin install dev-flow@work-plugins
-   ```
-3. `@work-plugins` の付いた行があることを確かめ、Claude を開き直します。
+3. `@nagarahaze-plugins` の付いた行があることを確かめ、Claude を開き直します。
    ```
    claude plugin list
    ```
 
-ターミナルの Claude Code の中では、`/plugin marketplace add nagarahaze/claude-plugins`、`/plugin install <name>@work-plugins` でも同じ操作ができます。
+ターミナルの Claude Code の中では、`/plugin marketplace add nagarahaze/claude-plugins`、`/plugin install <name>@nagarahaze-plugins` でも同じ操作ができます。
 
 ### いつ読まれるか
 | 時期 | 読まれるもの |
@@ -64,20 +60,20 @@ clone は要りません。Claude Code に GitHub のリポジトリを一覧(ma
 
 ### 更新
 ```
-claude plugin marketplace update work-plugins
+claude plugin marketplace update nagarahaze-plugins
 ```
 ```
-claude plugin update config-keeper@work-plugins
+claude plugin update config-keeper@nagarahaze-plugins
 ```
 2つめは入れているプラグインごとに実行し、Claude を開き直します。`/plugin` の Marketplaces タブで、自動更新を有効にすることもできます。
 
 ### 外し方
-- 一時的に止める: `claude plugin disable <name>@work-plugins`(戻すのは `enable`)
-- 1つ外す: `claude plugin uninstall <name>@work-plugins`
-- すべて外す: `claude plugin marketplace remove work-plugins`(この一覧から入れたプラグインも外れ、保存した設定も消えます)
+- 一時的に止める: `claude plugin disable <name>@nagarahaze-plugins`(戻すのは `enable`)
+- 1つ外す: `claude plugin uninstall <name>@nagarahaze-plugins`
+- すべて外す: `claude plugin marketplace remove nagarahaze-plugins`(この一覧から入れたプラグインも外れ、保存した設定も消えます)
 
 ## 中身を編集する人向け
-clone して、手元のフォルダを一覧として追加します。GitHub から追加した `work-plugins` がある場合は、先に外します。
+clone して、手元のフォルダを一覧として追加します。GitHub から追加した `nagarahaze-plugins` がある場合は、先に外します。
 ```
 git clone https://github.com/nagarahaze/claude-plugins "$HOME/Claude/Projects/claude-plugins"
 ```
@@ -87,17 +83,17 @@ cd "$HOME/Claude/Projects/claude-plugins"
 ```
 claude plugin marketplace add ./
 ```
-このフォルダがプラグインの読み込み元になります。移動や削除の前に一覧を外します。編集を取り込むときは、上の「更新」を実行します。インストールせずに試す場合は `claude --plugin-dir ./plugins/<plugin-name>` を使います。
+このフォルダがプラグインの読み込み元になります。移動や削除の前に一覧を外します。編集は、Claude を開き直すか `/reload-plugins` で取り込みます。インストールせずに試す場合は `claude --plugin-dir ./plugins/<plugin-name>` を使います。
 
 ## 確認した範囲
-Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って確かめました。手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除と、GitHub からの追加、3つのプラグインのインストール、一覧の更新は動きました。**GitHub から入れたプラグインの `plugin update`、macOS と Linux、`disable` と `enable`、`/plugin` での操作、デスクトップアプリで読み込まれることは未確認です。**
+Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って確かめました。手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除と、GitHub からの追加、プラグインのインストール、一覧の更新は動きました。**GitHub から入れたプラグインの `plugin update`、macOS と Linux、`disable` と `enable`、`/plugin` での操作、デスクトップアプリで読み込まれることは未確認です。**
 
 ## 構成
 区分は、標準(公式の仕様にある)、慣例(広く使う名前)、独自(このリポジトリで決めた)です。
 
 | 場所 | 区分 | 内容 |
 | --- | --- | --- |
-| `.claude-plugin/marketplace.json` | 標準 | プラグインの一覧(名前 `work-plugins`) |
+| `.claude-plugin/marketplace.json` | 標準 | プラグインの一覧(名前 `nagarahaze-plugins`) |
 | `plugins/` | 慣例 | プラグインを並べるフォルダ |
 | └ `<name>/` | 慣例 | プラグイン本体 |
 | `references/` | 独自 | 資料。`overview.svg` は全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |

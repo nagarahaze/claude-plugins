@@ -1,18 +1,22 @@
 # config-keeper
 
-Claude への指示(rules、skills、plugins、hooks、settings)を、決まりに沿って管理するプラグインです。
+Claude への指示(rules、skills、plugins、hooks、settings)を、決まりに沿って管理し、プラグインをひな形から作るプラグインです。
 
 ## 前提となるソフト
 | ソフト | 何に使うか | 区分 | 有無の確認(全環境共通) | 入手先 |
 | --- | --- | --- | --- | --- |
 | Claude Code | このプラグインを動かす | 必須 | `claude --version` | https://code.claude.com/docs/en/setup |
 
-ほかに追加のソフトは要りません。
+このプラグイン自体には、ほかに追加のソフトは要りません。作ったプラグインにスクリプトやフックを入れる場合は、そのプラグインの README に前提ソフトを書きます。スクリプトは Python(<https://www.python.org/downloads/>)にそろえます。ひな形の `example-skill` がその例です。Python がないときは入手先を案内して止まります(入れた後はアプリや端末を開き直します)。
 
+## 使い方
 | スキル | 使う場面 |
 | --- | --- |
-| `manage-config` | 決まりやスキル、プラグインを追加・変更・移動・片付けるとき |
-| `audit-config` | 置き場所の間違い、重複、矛盾、不要なものを点検するとき(報告のみ) |
+| `manage-config` | 管理: 置き場所を決めて、決まりやスキル、プラグインを追加・変更・移動・片付けるとき |
+| `scaffold-plugin` | 作成: 新しいプラグインやスキルのファイルを、ひな形から作るとき |
+| `audit-config` | 点検: 置き場所の間違い、重複、矛盾、不要なものを調べるとき(報告のみ) |
+
+プラグインを作るときは、`plugins/` を置きたいフォルダで Claude Code を開き、「〇〇するプラグインを作って」と頼むか、`/config-keeper:scaffold-plugin` を実行します。一般的な作り方(フック、MCP、サブエージェントなど)は、入っていれば `plugin-dev@claude-plugins-official` を使います。なくても動きます。
 
 管理の決まりの正本は `skills/manage-config/` の中にあります。
 

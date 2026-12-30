@@ -1,5 +1,5 @@
 {
   "name": "config-keeper",
-  "description": "rules、skills、plugins、hooks、settings の置き場所と管理の決まりに沿って、追加・変更・点検する",
+  "description": "rules、skills、plugins、hooks、settings の管理(追加・変更)と点検、プラグインのひな形の作成",
   "author": { "name": "nagarahaze" }
 }

@@ -36,13 +36,16 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | rules | `claude-rules` の `rules/<分類>/`(使う分類だけを `~/.claude/rules/` へリンク) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
 | skills | プラグインにする | `.claude/skills/<name>/` | 繰り返す手順 | 同じ手順を2回頼んだとき |
 | plugins | `claude-plugins` の `plugins/` | 有効化は `.claude/settings.json` | 共通で使うスキルや hooks | 2つ目のプロジェクトで必要になったとき |
-| hooks、権限(settings) | 共通では作らず、要るときは相談する | `.claude/settings.json` | 必ず止める、必ず実行すること | rules では守りきれないとき |
+| サブエージェント、出力スタイル、ワークフロー、配色テーマ | プラグインにする | `.claude/agents/` `.claude/output-styles/` `.claude/workflows/`(配色テーマはプラグインだけで持つ) | 役割を任せる、回答の形式を変える、多数のサブエージェントを回す、配色。書き方は [references/writing.md](references/writing.md) | スキルでは足りないとき |
+| hooks、権限(settings) | プラグインの作業に必要な hooks だけ、そのプラグインに入れる。ほかの共通の hooks と権限は作らず、相談する | `.claude/settings.json` | 必ず止める、必ず実行すること | rules では守りきれないとき |
 | 決めた理由 | `claude-rules` の `references/` | `references/` | 決めた理由。rules には結論だけ(経緯は Git の履歴か作業用のメモ) | 方針を決めたとき |
 
 ## 守ること
-- 正本は1か所。共通の決まりをプロジェクトに書き写さない(rules の分類をフォルダごと写して使う場合を除く。直すのは正本で、写し直す)。違う扱いは「このプロジェクトでは〜」と書く。
-- クラウドのセッションには PC の `~/.claude` が持ち込まれない。そこでも必要な決まりは、各プロジェクトの `CLAUDE.md` か `.claude/rules/` に書く。
-- 新しい決まりやスキルは、まず使うプロジェクトに置く。
+- 正本は1か所。共通の決まりをプロジェクトの `CLAUDE.md` に書き写さない。違う扱いは「このプロジェクトでは〜」と書く。
+- プロジェクトに写す共通の決まりは rules の分類だけで、フォルダごと写す。直すのは正本で、直したら写し直す。
+- クラウドのセッションには PC の `~/.claude` が持ち込まれない。そこで要る共通の決まりは rules の分類にして `.claude/rules/<分類>/` へ写し、プロジェクト固有の決まりは `CLAUDE.md` か `.claude/rules/` に書く。
+- プラグインも、PC の設定で有効にしただけではクラウドで使えない。クラウドで要るスキルやサブエージェントは、そのプロジェクトの `.claude/skills/` `.claude/agents/` に置く(claude.ai で有効にしたスキルはクラウドでも使える)。共通のものを写した場合も、直すのは正本で、写し直す。
+- 利用者がすべてのプロジェクト向けと示したものは、最初から共通の置き場所に書く。それ以外は、まず使うプロジェクトに置く。
 - プラグインに rules や `CLAUDE.md` を入れない。
 - すべてのプロジェクトで使うスキル、サブエージェント、ワークフロー、出力スタイル、配色テーマは `claude-plugins` のプラグインに置き、`~/.claude/` の直下(`skills/` `agents/` `workflows/` `output-styles/` `themes/`)には置かない。
-- プラグインを作るときは、`create-plugin` スキルがあれば使う。
+- プラグインを作るときは、`scaffold-plugin` スキルを使う。
