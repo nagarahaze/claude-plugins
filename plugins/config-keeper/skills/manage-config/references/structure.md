@@ -15,7 +15,7 @@
 ## 決め方
 1. Claude と Agent Skills の標準の名前を使う。
 2. 標準にない場所が必要なときも、同じ意味の標準の名前を使う(資料は `references/`、ひな形と素材は `assets/`、実行するコードは `scripts/`)。
-3. `rules/` という名前は `.claude/rules/`、`~/.claude/rules/` にだけ使う。
+3. `rules/` という名前は `.claude/rules/`、`~/.claude/rules/`、`claude-rules` の `rules/` にだけ使う。
 4. Claude に読ませない作業用と退避は、先頭に `_` を付ける。
 
 ## プラグインのリポジトリ
@@ -124,6 +124,7 @@
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `user/instructions.md` | 独自 | 常に守る短い共通の決まり(claude.ai の指示欄にも貼る) |
 | `user/CLAUDE.md` | 独自 | `instructions.md` を取り込み、Claude Code だけの決まりを足す(`~/.claude/CLAUDE.md` から読み込む) |
+| `rules/` | 独自 | テーマ別の決まり(あるときだけ作る)。分類ごとのフォルダ(`rules/<分類>/`)に分け、使う分類と置き先を選ぶ。自分のすべてのプロジェクトで使う分類は `~/.claude/rules/<持ち主>/<リポジトリ名>/<分類>`(例: `nagarahaze/claude-rules/<分類>`)をリンク(Windows はジャンクション)にする。特定のプロジェクトやクラウドで使う分類は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` へ写す |
 | `assets/` | 独自 | ひな形を置くフォルダ |
 | └ `project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | └ `user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |

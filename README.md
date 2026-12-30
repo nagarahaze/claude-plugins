@@ -9,7 +9,7 @@
 | `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成、資料と決まりの書き方 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。claude-rules と claude-plugins の内容が、ローカルの Code、claude.ai のチャット、クラウドの Code へ届く経路](references/overview.svg)
+![全体図。claude-rules と claude-plugins の内容が、ローカルの Code、claude.ai のチャット、クラウドの Code へ届く経路。rules の分類は、ユーザー側へのリンクかプロジェクトへの写しで読まれる](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -19,7 +19,7 @@
 | Git | GitHub の一覧の追加と更新(Claude Code が使う) | 必須 | `git --version` | https://git-scm.com/downloads |
 | Claude Code(`claude` コマンド) | プラグインの追加と利用 | 必須 | `claude --version` | https://code.claude.com/docs/en/setup |
 
-このリポジトリのプラグインは、ほかに追加のソフトを使いません。スクリプトを持つプラグインは Python にそろえ、その README に前提として書きます。Python がないときは、スキルが入手先(<https://www.python.org/downloads/>)を案内して止まり、勝手にインストールしません。入れた後はアプリや端末を開き直してください。各プラグインの `README.md` にも書いています。
+`config-keeper` の rules の重複確認だけは Python を使います。スクリプトを持つプラグインは Python にそろえ、その README に前提として書きます。Python がないときは、スキルが入手先(<https://www.python.org/downloads/>)を案内して Python の作業を止め、勝手にインストールしません。入れた後はアプリや端末を開き直してください。各プラグインの `README.md` にも書いています。
 
 ## claude.ai で使う
 1. 左のメニューの「Customize」を開きます(<https://claude.ai/customize>)。
