@@ -20,7 +20,7 @@ description: 自分の決まりに沿った Claude Code のプラグインを、
 - スキル名は「動詞-対象」(例: `review-code`)。フォルダ名と `name` を一致させる。`helper` `utils` `tools` は使わない。
 - フォルダの構成は、ひな形に合わせる。空のフォルダは作らず、使わないものは消す。`config-keeper` があれば、`manage-config` の references/structure.md に従う。
 - スキルの資料の置き分け: Claude が読んで判断に使うものは `references/`、出力にそのまま使う・コピーするものは `assets/`。見本も同じ基準でどちらかに置く。
-- rules や `CLAUDE.md` はプラグインに入れない。守らせたい決まりは、使うプロジェクトの `CLAUDE.md`(特定のファイルだけなら `paths` 付きの `.claude/rules/`)に置くよう案内する。
+- rules や `CLAUDE.md` はプラグインに入れない。守らせたい決まりは、使うプロジェクトの `CLAUDE.md` か `.claude/rules/` に置くよう案内する。
 
 ### SKILL.md と plugin.json
 - frontmatter に `name` と `description` を書く。`description` は「何をするか」「いつ使うか」を三人称で、大事な用途を先に。

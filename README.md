@@ -10,7 +10,7 @@
 | `plugin-maker` | 決まりに沿ったプラグインを作る |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。Claude が読むファイルと、~/.claude、claude-rules、claude-plugins の関係](references/overview.png)
+![全体図。Claude が読むファイルの場所と読まれる時期、claude-rules、claude-plugins との関係](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -79,10 +79,10 @@ claude plugin update config-keeper@work-plugins
 ## 中身を編集する人向け
 clone して、手元のフォルダを一覧として追加します。GitHub から追加した `work-plugins` がある場合は、先に外します。
 ```
-git clone https://github.com/nagarahaze/claude-plugins "$HOME/Documents/Claude/Projects/claude-plugins"
+git clone https://github.com/nagarahaze/claude-plugins "$HOME/Claude/Projects/claude-plugins"
 ```
 ```
-cd "$HOME/Documents/Claude/Projects/claude-plugins"
+cd "$HOME/Claude/Projects/claude-plugins"
 ```
 ```
 claude plugin marketplace add ./
@@ -98,8 +98,9 @@ Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って
 | 場所 | 区分 | 内容 |
 | --- | --- | --- |
 | `.claude-plugin/marketplace.json` | 標準 | プラグインの一覧(名前 `work-plugins`) |
-| `plugins/<name>/` | 慣例 | プラグイン本体 |
-| `references/` | 独自 | 資料。`overview.png` は全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
+| `plugins/` | 慣例 | プラグインを並べるフォルダ |
+| └ `<name>/` | 慣例 | プラグイン本体 |
+| `references/` | 独自 | 資料。`overview.svg` は全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |

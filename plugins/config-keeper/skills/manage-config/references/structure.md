@@ -20,7 +20,8 @@
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
 | `.claude-plugin/marketplace.json` | 標準 | プラグインの一覧 |
-| `plugins/<name>/` | 慣例 | プラグインを並べるフォルダ |
+| `plugins/` | 慣例 | プラグインを並べるフォルダ |
+| └ `<name>/` | 慣例 | プラグイン本体 |
 | `references/` | 独自 | リポジトリの資料 |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |
@@ -32,7 +33,9 @@
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
 | `.claude-plugin/plugin.json` | 標準 | プラグインの情報。`.claude-plugin/` にはこれだけを置く |
-| `skills/<name>/SKILL.md` | 標準 | スキル |
+| `skills/` | 標準 | スキルを置くフォルダ |
+| └ `<name>/` | 標準 | 1つ分のフォルダ |
+| 　└ `SKILL.md` | 標準 | スキル |
 | `agents/` | 標準 | サブエージェント |
 | `hooks/hooks.json` | 標準 | フック |
 | `.mcp.json` | 標準 | MCP サーバー |
@@ -44,7 +47,7 @@
 | `bin/` | 標準 | 有効な間、PATH に入る実行ファイル。claude.ai と Cowork はこのフォルダを持つプラグインを入れない |
 | `evals/` | 標準 | 評価の問題 |
 | `scripts/` | 慣例 | フックなどが呼ぶコード(Python) |
-| `README.md` | 慣例 | 使い方と、必要な道具 |
+| `README.md` | 慣例 | 使い方と、前提となるソフト |
 
 プラグイン直下の `CLAUDE.md` は読み込まれないので置かない。
 
@@ -55,7 +58,8 @@
 | `scripts/` | 標準 | 実行するコード(Python) |
 | `references/` | 標準 | 必要なときに読む資料 |
 | `assets/` | 標準 | 出力に使うひな形、画像、データ |
-| `evals/evals.json` | 標準 | skill-creator で使う評価の問題 |
+| `evals/` | 標準 | 評価の問題を置くフォルダ |
+| └ `evals.json` | 標準 | skill-creator で使う評価の問題 |
 
 置き分け: Claude が読んで判断に使うものは `references/`、出力にそのまま使う・コピーするものは `assets/`。見本も同じ基準でどちらかに置く。
 
@@ -63,19 +67,18 @@
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | 毎回読むこと |
-| `.claude/CLAUDE.md` | 標準 | `CLAUDE.md` の別の置き場所(どちらか1つだけ作る) |
 | `CLAUDE.local.md` | 標準 | 自分だけの指示(Git に入れない) |
-| `AGENTS.md` | 標準 | `CLAUDE.md` がないときに読める指示 |
 | `.mcp.json` | 標準 | チームで共有する MCP サーバー |
 | `.worktreeinclude` | 標準 | 新しい worktree に写すファイルの指定 |
-| `.claude/settings.json` | 標準 | 権限、hooks、環境変数、プラグインの有効化 |
-| `.claude/settings.local.json` | 標準 | 自分だけの設定(Git に入れない) |
-| `.claude/rules/` | 標準 | テーマ別の決まり。ここでは `paths` 付きだけを使う |
-| `.claude/skills/` | 標準 | プロジェクトのスキル |
-| `.claude/agents/` | 標準 | サブエージェント |
-| `.claude/output-styles/` | 標準 | 出力スタイル |
-| `.claude/workflows/` | 標準 | ワークフロー |
-| `.claude/agent-memory/` | 標準 | サブエージェントの記憶 |
+| `.claude/` | 標準 | Claude Code の設定などを置くフォルダ |
+| └ `settings.json` | 標準 | 権限、hooks、環境変数、プラグインの有効化 |
+| └ `settings.local.json` | 標準 | 自分だけの設定(Git に入れない) |
+| └ `rules/` | 標準 | テーマ別の決まり |
+| └ `skills/` | 標準 | プロジェクトのスキル |
+| └ `agents/` | 標準 | サブエージェント |
+| └ `output-styles/` | 標準 | 出力スタイル |
+| └ `workflows/` | 標準 | ワークフロー |
+| └ `agent-memory/` | 標準 | サブエージェントの記憶 |
 | `references/` | 独自 | 資料 |
 | `assets/` | 独自 | ひな形と素材 |
 | `scripts/` | 独自 | 実行するコード |
@@ -85,21 +88,24 @@
 ## ユーザー(`~/.claude/`)
 リポジトリにしない。
 
+すべてのプロジェクトで使うスキル、サブエージェント、ワークフロー、出力スタイル、配色テーマはプラグインで管理し、ここには置きません。
+
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | すべてのプロジェクトで読む指示 |
 | `settings.json` | 標準 | 自分の既定の設定 |
-| `rules/` `skills/` `agents/` `output-styles/` `workflows/` | 標準 | すべてのプロジェクトで使う決まり、スキルなど(中身はプロジェクトの `.claude/` と同じ) |
+| `rules/` | 標準 | すべてのプロジェクトで使う決まり |
 | `agent-memory/` | 標準 | サブエージェントの記憶 |
 | `keybindings.json` | 標準 | キー割り当て |
-| `themes/` | 標準 | 配色 |
-| `projects/<project>/memory/` | 標準 | 自動メモリ(Claude が書く) |
+| `projects/` | 標準 | プロジェクトごとの記録を置くフォルダ |
+| └ `<project>/` | 標準 | 1つのプロジェクトの分 |
+| 　└ `memory/` | 標準 | 自動メモリ(Claude が書く) |
 | `plugins/` | 標準 | 入れたプラグイン(Claude が管理する) |
 | `~/.claude.json`(`~/.claude/` の外) | 標準 | アプリの状態、個人の MCP サーバー(Claude が管理する) |
 
 このほかに、会話の記録やキャッシュなど、アプリが作るファイルがある。
 
-## 自分だけのフォルダ(`~/Documents/Claude/Local/`)
+## 自分だけのフォルダ(`~/Claude/Local/`)
 区分は独自。セキュリティに関わる情報(ユーザーID、パスワード、サーバーの接続先など)で Git で管理できないものと、その PC だけの事情を置き、どのリポジトリにも入れない。無い環境では作る。
 
 | 場所 | 区分 | 入れるもの |
@@ -114,10 +120,11 @@
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `user/CLAUDE.md` | 独自 | 共通の決まり(`~/.claude/CLAUDE.md` から読み込む) |
-| `rules/` | 独自 | `paths` 付きの決まり(あるときだけ作る)。`~/.claude/rules/<持ち主>/<リポジトリ名>`(例: `nagarahaze/claude-rules`。持ち主は通常のフォルダ)を、このフォルダへのリンク(Windows はジャンクション)にする。取得元ごとに分ける |
-| `assets/project/` | 独自 | 新しいプロジェクトへ写すひな形 |
-| `assets/user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
-| `assets/local/` | 独自 | `~/Documents/Claude/Local/` へ写すひな形 |
+| `rules/` | 独自 | テーマ別の決まり(あるときだけ作る)。分類ごとのフォルダ(`rules/<分類>/`)に分け、使う分類と置き先を選ぶ。自分のすべてのプロジェクトで使う分類は `~/.claude/rules/<持ち主>/<リポジトリ名>/<分類>`(例: `nagarahaze/claude-rules/<分類>`)をリンク(Windows はジャンクション)にする。特定のプロジェクトで使う分類は `.claude/rules/<分類>/` へ写す |
+| `assets/` | 独自 | ひな形を置くフォルダ |
+| └ `project/` | 独自 | 新しいプロジェクトへ写すひな形 |
+| └ `user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
+| └ `local/` | 独自 | `~/Claude/Local/` へ写すひな形 |
 | `references/` | 独自 | 決めた理由などの資料 |
 
 ## 独自の名前を足す条件

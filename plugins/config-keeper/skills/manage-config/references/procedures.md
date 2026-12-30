@@ -4,13 +4,13 @@
 共通の決まりを `claude-rules` で管理している場合、`~/.claude/CLAUDE.md` に次の行を書く(パスは置き場所に合わせる。ひな形は `claude-rules` の `assets/user/`)。管理していない場合は、決まりを直接書く。
 
 ```
-@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md
+@~/Claude/Projects/claude-rules/user/CLAUDE.md
 ```
 
-`~/Documents/Claude/Local/` のファイルは `@` で読み込まず、必要なときに読む。無ければ作る(ひな形は `claude-rules` の `assets/local/`)。
+`~/Claude/Local/` のファイルは `@` で読み込まず、必要なときに読む。無ければ作る(ひな形は `claude-rules` の `assets/local/`)。
 
 ## 作る
-1. まず使うプロジェクトに置く(`CLAUDE.md`、`paths` 付きの `.claude/rules/`、`.claude/skills/` のいずれか)。
+1. まず使うプロジェクトに置く(`CLAUDE.md`、`.claude/rules/`、`.claude/skills/` のいずれか)。
 2. 実際の依頼を1回試し、効くことを確かめる。試せないときは未確認と伝える。
 
 ## 直す
@@ -19,7 +19,7 @@
 
 ## 共通化する
 1. 2つ目のプロジェクトで必要になったら共通へ移す。
-2. `CLAUDE.md` の決まりは `claude-rules` の `user/CLAUDE.md` へ、スキルは `claude-plugins` の `plugins/` のプラグインへ移す。プロジェクト固有のものは、そのプロジェクトのリポジトリに残す。
+2. `CLAUDE.md` の決まりは `claude-rules` の `user/CLAUDE.md` へ、rules は `rules/<分類>/` へ、スキルは `claude-plugins` の `plugins/` のプラグインへ移す。プロジェクト固有のものは、そのプロジェクトのリポジトリに残す。
 3. 元は片付ける(下の手順)。二重に残さない。
 
 ## 片付ける
