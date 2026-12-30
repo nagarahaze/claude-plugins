@@ -9,7 +9,7 @@
 | `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成、資料と決まりの書き方 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。claude-rules の決まりはローカルの Code が読み、rules の分類はプロジェクトへ写して push でクラウドの Code に届く。claude-plugins のプラグインは claude.ai に追加すると、チャットと Code に届く](references/overview.svg)
+![全体図。claude-rules の決まりはプロジェクトへ写してローカルの Code が読み、push でクラウドの Code に届く。claude-plugins のプラグインは claude.ai に追加すると、チャットと Code に届く](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -43,7 +43,7 @@ clone は要りません。Claude Code に GitHub のリポジトリを一覧(ma
    claude plugin marketplace add nagarahaze/claude-plugins
    ```
    SSH の接続エラーが出る場合は、`https://github.com/nagarahaze/claude-plugins.git` を指定します。
-2. 使うプラグインを入れます。
+2. 使うプラグインを入れます。そのままではユーザー単位になります。プロジェクト単位にする場合は、そのプロジェクトのフォルダで `--scope project` を付けます。
    ```
    claude plugin install config-keeper@nagarahaze-plugins
    ```

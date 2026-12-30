@@ -11,7 +11,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings 
 1. 次を読む。ないものは「なし」とする。
    - プロジェクト: `CLAUDE.md`、`AGENTS.md`、`.claude/`、`plugins/`、`.claude-plugin/marketplace.json`、`README.md`、`references/`、`.gitignore`、git の作者情報
    - 手元に `claude-rules` があれば、共通の決まりとの重複を比べるために読む。
-   - `~/.claude` は、頼まれた場合か、指示が効かない原因を調べる場合に読む。認証情報のファイルは読まない。`~/.claude/rules/` は、ファイル名の一覧をいつも確かめる。読んでいない範囲の項目は「未確認」にする。
+   - `~/.claude` は、頼まれた場合か、指示が効かない原因を調べる場合に読む。認証情報のファイルは読まない。`~/.claude/CLAUDE.md` と `~/.claude/rules/` は、有無とファイル名をいつも確かめる。読んでいない範囲の項目は「未確認」にする。
 2. 次の観点で確かめる。基準は `${CLAUDE_PLUGIN_ROOT}/skills/manage-config/` の `SKILL.md` の表と、`references/` の `structure.md`、`writing.md`、`procedures.md`、`git-and-secrets.md` を読んで使う。プラグインと一覧があれば `claude plugin validate <path>` も実行する。
    - フォルダの構成や名前が `structure.md` と違う。空のフォルダがある。`references/`(読んで判断に使う)と `assets/`(出力に使う・コピーする)の置き分けが違う。
    - `CLAUDE.md` の置き場所が違う。プロジェクト直下と `.claude/` の両方にある。200行以上ある。
@@ -20,7 +20,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings 
    - 書かれているファイルやコマンドが存在しない。
    - 共通の決まりやプラグインが、個人のファイルを取り込み先にある前提にしている。必要な個人のファイルに、ひな形と作る手順がない。セキュリティに関わる情報がリポジトリに入っている(置き場所は `.env` と `CLAUDE.local.md`)。`CLAUDE.md`、`CLAUDE.local.md`、`@` で読み込むファイルに秘密の値がある。
    - プラグインに rules がある。一覧とフォルダが合わない。追加で要るソフト(言語、ライブラリを含む)が README の前提ソフトに書かれていない。Python を使うスキルに、手順の最初の有無の確認と、ないときの対処(入手先を案内して止まる、勝手にインストールしない、開き直して再確認、別の言語で書き直さない)がない。Python 以外のスクリプトがある。
-   - 使っていないスキルやプラグイン。200行以上の rules。`claude-rules` の rules が分類のフォルダに入っていない。`~/.claude/rules/` に rules が置かれている。プロジェクトへ写した分類が正本と違う。一時の指示や固有の決まりが共通の置き場所にある。条件や行動があいまいで、読み手によって行動が変わる文がある。ひな形、rules、スキルが `claude-rules` の `user/instructions.md` と同じ内容を繰り返している。
+   - 使っていないスキルやプラグイン。200行以上の rules。`claude-rules` の rules が分類のフォルダに入っていない。`~/.claude/CLAUDE.md` や `~/.claude/rules/` に決まりが置かれている。プロジェクトへ写した分類が正本と違う。一時の指示や固有の決まりが共通の置き場所にある。条件や行動があいまいで、読み手によって行動が変わる文がある。ひな形、`CLAUDE.md`、スキルが `claude-rules` の `rules/common/` と同じ内容を繰り返している。
    - Git で管理しているファイルにある、パスワードやトークンらしい文字列、秘密鍵。Git で管理されている、または `.gitignore` に入っていない `.env`(Git に入れていない `.env` は問題にしない)。
    - 個人情報(氏名、メールアドレスなど)、ユーザー名を含むパス。画像、`plugin.json` や一覧の作者名、git の作者情報と履歴も確かめる。基準は `git-and-secrets.md`。
    - どの項目も、値は報告に書かず、場所と種類だけを示す。

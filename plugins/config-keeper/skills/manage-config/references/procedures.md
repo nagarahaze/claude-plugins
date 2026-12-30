@@ -1,25 +1,18 @@
 # 作る、直す、共通化する、片付ける
 
-## 共通の決まりの読み込み
-共通の決まりを `claude-rules` で管理している場合、`~/.claude/CLAUDE.md` に次の行を書く(パスは置き場所に合わせる。ひな形は `claude-rules` の `assets/user/`)。管理していない場合は、決まりを直接書く。
-
-```
-@~/Claude/Projects/claude-rules/user/instructions.md
-```
+## 共通の決まりを写す
+`claude-rules` の `rules/common/` はすべてのプロジェクトへ、ほかの `rules/<分類>/` は使うプロジェクトだけへ、`.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` としてフォルダごと写す。写し直すときは写し先のフォルダを入れ直す。リンクにはしない(`paths` 付きの決まりが読み込まれない)。コマンドは `claude-rules` の README「決まりを写す」。写したファイルは commit する。
 
 PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。
 
 ## claude.ai で使う
 プラグインは claude.ai の「Customize」→「Plugins」で `claude-plugins` をマーケットプレイスとして追加する。手順は各リポジトリの README。
 
-## rules の分類を使う
-`claude-rules` の `rules/<分類>/` は、使うプロジェクトの `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` へフォルダごと写して使う。リンクにはしない(`paths` 付きの決まりが読み込まれない)。コマンドは `claude-rules` の README「rules を分類ごとに使う」。
-
 ## クラウドで使う
 クラウドのセッションには PC の `~/.claude` と `CLAUDE.local.md` が持ち込まれず、PC の設定で有効にしたプラグインも使えない。
 
 - 共通のスキル: claude.ai で有効にする。
-- 共通の rules の分類: そのプロジェクトの `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` へ写す。
+- 共通の決まり: 「共通の決まりを写す」で写し、commit して push する。
 - そのプロジェクトで必ず守る決まり: `CLAUDE.md` か `.claude/rules/` に書く。
 - そのプロジェクトだけのスキルとサブエージェント: `.claude/skills/` `.claude/agents/` に置く。
 
@@ -39,13 +32,13 @@ PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入
 
 ## 共通化する
 1. プロジェクトに置いたものが別のプロジェクトでも必要になったら、汎用として共通へ移す。
-2. すべての作業で守る必要最低限の決まりは `claude-rules` の `user/instructions.md` へ、どのプロジェクトにも入れる作業の決まりは `assets/project/CLAUDE.md` へ、テーマ別の決まり(rules)は `rules/<分類>/` へ、手順と分野の知識は `claude-plugins` の `plugins/` のプラグインへ移す。プロジェクト固有のものは、そのプロジェクトのリポジトリに残す。
+2. どのプロジェクトでも守る決まりは `claude-rules` の `rules/common/` へ、テーマ別の決まりは `rules/<分類>/` へ、手順と分野の知識は `claude-plugins` の `plugins/` のプラグインへ移す。プロジェクト固有のものは、そのプロジェクトのリポジトリに残す。
 3. 元は片付ける(下の手順)。二重に残さない。
 
 ## 片付ける
 1. すぐには削除せず、リポジトリ直下の `_retired/<YYYY-MM-DD>/` に元のフォルダ構成で移す。`CLAUDE.md`、`SKILL.md`、rules、サブエージェントなどの指示ファイルは、読み込まれないように末尾に `.old` を付ける。
 2. プラグインは `.claude-plugin/marketplace.json` の一覧と、`claude-plugins` の README の表からも外す。
-3. 正本のほかに残るものも外す。rules の分類は各プロジェクトの写し、プラグインは claude.ai の追加と `claude plugin uninstall <plugin-name>@nagarahaze-plugins`。`~/.claude` の変更や削除になるものは、対象を示して確認を取ってから行う。
+3. 正本のほかに残るものも外す。rules は各プロジェクトの写し、プラグインは claude.ai の追加と `claude plugin uninstall <plugin-name>@nagarahaze-plugins`。`~/.claude` の変更や削除になるものは、対象を示して確認を取ってから行う。
 4. 戻し方(移した先と元の場所)を伝える。
 
 ## プラグインの追加と使い始め

@@ -11,7 +11,7 @@
 決まりは、誰が読んでも同じ行動になるように、条件と行動を具体的に書く。今の内容だけを書き、経緯や依頼のための説明は書かない。詳しくは `write-docs` スキル。
 
 ## CLAUDE.md と rules
-- `CLAUDE.md` は、共通の `user/` のファイルもプロジェクトのものも、1ファイル200行未満を目標にする([公式](https://code.claude.com/docs/en/memory))。
+- `CLAUDE.md` は、1ファイル200行未満を目標にする([公式](https://code.claude.com/docs/en/memory))。
 - `CLAUDE.md` はプロジェクト直下に1つ置く(`.claude/CLAUDE.md` は使わない)。
 - 使い分け: すべての作業で守る決まりは `CLAUDE.md`、テーマごとにファイルを分けて管理する決まりは `paths` の無い rules(開始時に毎回読まれる。優先度は `.claude/CLAUDE.md` と同じ)、特定のファイルだけの決まりは `paths` 付きの rules(一致するファイルを読み書きするときに読まれる)。
 - `CLAUDE.md` には、どの作業でも要る決まりだけを書く。一部のファイルを扱うときだけ要る決まりは `paths` 付きの rules、手順はスキルに書く。
