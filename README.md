@@ -9,7 +9,7 @@
 | `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成、資料と決まりの書き方 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push でClaude Code (Cloud) に届く。claude-plugins のプラグインは、Claude Code (Local) では ~/.claude かリポジトリの設定へインストールし、Claude Code (Cloud) へもインストールする](references/overview.svg)
+![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push で Claude Code (Cloud) に届く。claude-plugins のプラグインは、Claude Code (Local) では ~/.claude かリポジトリの設定へインストールし、Claude Code (Cloud) へもインストールする](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
