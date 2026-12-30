@@ -11,8 +11,8 @@ PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入
 ## claude.ai で使う
 プラグインは claude.ai の「Customize」→「Plugins」で `claude-plugins` をマーケットプレイスとして追加する。手順は各リポジトリの README。
 
-## クラウドで使う
-クラウドのセッションには PC の `~/.claude` と `CLAUDE.local.md` が持ち込まれず、PC の設定で有効にしたプラグインも使えない。
+## Claude Code (Cloud) で使う
+Claude Code (Cloud) のセッションには PC の `~/.claude` と `CLAUDE.local.md` が持ち込まれず、PC の設定で有効にしたプラグインも使えない。
 
 - 共通のスキル: claude.ai で有効にする。
 - 共通の決まり: 「共通の決まりを写す」で写し、commit して push する。

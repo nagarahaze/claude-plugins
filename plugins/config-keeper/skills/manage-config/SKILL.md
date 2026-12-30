@@ -52,7 +52,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 | どのプロジェクトでも守る決まり | `claude-rules` の `rules/common/`(各プロジェクトへ写す) | `.claude/rules/<持ち主>/<リポジトリ名>/common/`(写し) | すべての作業で守る短い決まり | 毎回同じことを伝えたとき |
 | 常の固有の決まり | なし(ひな形は [assets/project/CLAUDE.md](assets/project/CLAUDE.md)) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、このプロジェクトだけの決まり | 毎回同じことを伝えたとき |
 | rules | `claude-rules` の `rules/<分類>/`(写す元) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
-| skills | プラグインにする(claude.ai に追加すると、ローカルとクラウドへ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
+| skills | プラグインにする(claude.ai に追加すると、Claude Code (Local) と (Cloud) へ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
 | plugins | `claude-plugins` の `plugins/` | 有効化は `.claude/settings.json` | 共通で使うスキルや hooks | 汎用のスキルや hooks を置くとき |
 | サブエージェント、出力スタイル、ワークフロー、配色テーマ | プラグインにする | `.claude/agents/` `.claude/output-styles/` `.claude/workflows/`(配色テーマはプラグインだけで持つ) | 役割を任せる、回答の形式を変える、多数のサブエージェントを回す、配色。書き方は [references/writing.md](references/writing.md) | スキルでは足りないとき |
 | hooks、権限(settings) | プラグインの作業に必要な hooks だけ、そのプラグインに入れる。ほかの共通の hooks と権限は作らず、相談する | `.claude/settings.json` | 必ず止める、必ず実行すること | rules では守りきれないとき |
@@ -64,7 +64,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 - PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。秘密の値は書かない([references/git-and-secrets.md](references/git-and-secrets.md))。
 - 正本は1か所。共通の決まりをプロジェクトの `CLAUDE.md` に書き写さない。違う扱いは「このプロジェクトでは〜」と書く。
 - 共通の決まりは rules のフォルダごとプロジェクトへ写す。直すのは正本で、直したら写し直す。
-- クラウドのセッションで使うものは、[references/procedures.md](references/procedures.md) の「クラウドで使う」に従って置く。
+- Claude Code (Cloud) のセッションで使うものは、[references/procedures.md](references/procedures.md) の「Claude Code (Cloud) で使う」に従って置く。
 - プラグインに rules や `CLAUDE.md` を入れない。
 - すべてのプロジェクトで使うスキル、サブエージェント、ワークフロー、出力スタイル、配色テーマは、`~/.claude/` の直下(`skills/` `agents/` `workflows/` `output-styles/` `themes/`)に置かずプラグインにする。
 - プラグインを作るときは、`scaffold-plugin` スキルを使う。
