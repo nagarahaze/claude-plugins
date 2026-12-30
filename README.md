@@ -9,7 +9,7 @@
 | `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成、資料と決まりの書き方 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。claude-rules と claude-plugins の内容が、ローカルの Code、claude.ai のチャット、クラウドの Code へ届く経路。rules の分類はプロジェクトへ写して読まれ、プロジェクトは push でクラウドの Code に届く](references/overview.svg)
+![全体図。claude-rules の決まりはローカルの Code が読み、rules の分類はプロジェクトへ写して push でクラウドの Code に届く。claude-plugins のプラグインは claude.ai に追加すると、チャットと Code に届く](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -25,7 +25,6 @@
 1. 左のメニューの「Customize」を開きます(<https://claude.ai/customize>)。
 2. 「Plugins」タブで「Add」→「Add marketplace」を選び、`nagarahaze/claude-plugins` を入力します([公式](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))。
 3. 使うプラグインを追加します。
-4. claude.ai の Settings の個人向けの指示欄に、[claude-rules の `user/instructions.md`](https://github.com/nagarahaze/claude-rules/blob/main/user/instructions.md) の中身を貼ります。
 
 claude.ai で有効にしたスキルとプラグインは、同じアカウントでサインインした Claude Code(2.1.273 以降)に、起動時に同期されます([公式](https://claude.com/changelog/claude-code-syncs-skills-and-plugins))。クラウドのセッションは、claude.ai で有効にしたスキルを読み込みます([公式](https://code.claude.com/docs/en/cloud-environments))。同じプラグインは、claude.ai からの同期か、下の Claude Code への追加の、どちらか一方で入れます。
 

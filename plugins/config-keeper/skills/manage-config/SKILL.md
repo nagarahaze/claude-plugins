@@ -50,7 +50,7 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 ## どこに書くか
 | 種類 | 共通の置き場所 | プロジェクトの置き場所 | 書くこと | 作る時 |
 | --- | --- | --- | --- | --- |
-| すべての作業で守る必要最低限の決まり | `claude-rules` の `user/instructions.md`(claude.ai の指示欄に貼り、`~/.claude/CLAUDE.md` が `@` で読み込む。原則変えない) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
+| すべての作業で守る必要最低限の決まり | `claude-rules` の `user/instructions.md`(`~/.claude/CLAUDE.md` が `@` で読み込む。原則変えない) | `<プロジェクト>/CLAUDE.md` | 毎回読むこと。前提、目的、実行と検査のコマンド、常に守る決まり | 毎回同じことを伝えたとき |
 | どのプロジェクトにも入れる作業の決まり | `claude-rules` の `assets/project/CLAUDE.md`(新しいプロジェクトのひな形) | `<プロジェクト>/CLAUDE.md` | プロジェクトのフォルダでの作業に関わる決まり | 新しいプロジェクトでも同じように守らせたいとき |
 | rules | `claude-rules` の `rules/<分類>/`(写す元) | `.claude/rules/<テーマ>.md`、共通の分類を使う場合は `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/`(写し) | テーマごとに分ける決まり。`paths` の有無は [references/writing.md](references/writing.md) で決める | テーマを分けて管理したいとき、ファイルの種類で限りたいとき |
 | skills | プラグインにする(claude.ai に追加すると、ローカルとクラウドへ同期される) | `.claude/skills/<name>/` | 繰り返す手順、分野の知識 | 同じ手順を2回頼んだとき |
@@ -65,7 +65,6 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings.
 - PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。秘密の値は書かない([references/git-and-secrets.md](references/git-and-secrets.md))。
 - 正本は1か所。共通の決まりをプロジェクトの `CLAUDE.md` に書き写さない。違う扱いは「このプロジェクトでは〜」と書く。
 - プロジェクトに写す共通の決まりは rules の分類だけで、フォルダごと写す。直すのは正本で、直したら写し直す。
-- `user/instructions.md` を直したら、claude.ai の指示欄へ貼り直すよう利用者に伝える。
 - クラウドのセッションで使うものは、[references/procedures.md](references/procedures.md) の「クラウドで使う」に従って置く。
 - プラグインに rules や `CLAUDE.md` を入れない。
 - すべてのプロジェクトで使うスキル、サブエージェント、ワークフロー、出力スタイル、配色テーマは、`~/.claude/` の直下(`skills/` `agents/` `workflows/` `output-styles/` `themes/`)に置かずプラグインにする。

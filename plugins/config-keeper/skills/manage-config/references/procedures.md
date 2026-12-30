@@ -10,7 +10,7 @@
 PC だけの情報は、そのプロジェクトの `CLAUDE.local.md`(Git に入れない)に書く。
 
 ## claude.ai で使う
-claude.ai の指示欄には `claude-rules` の `user/instructions.md` を貼る。プラグインは claude.ai の「Customize」→「Plugins」で `claude-plugins` をマーケットプレイスとして追加する。手順は各リポジトリの README。
+プラグインは claude.ai の「Customize」→「Plugins」で `claude-plugins` をマーケットプレイスとして追加する。手順は各リポジトリの README。
 
 ## rules の分類を使う
 `claude-rules` の `rules/<分類>/` は、使うプロジェクトの `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` へフォルダごと写して使う。リンクにはしない(`paths` 付きの決まりが読み込まれない)。コマンドは `claude-rules` の README「rules を分類ごとに使う」。
@@ -18,7 +18,6 @@ claude.ai の指示欄には `claude-rules` の `user/instructions.md` を貼る
 ## クラウドで使う
 クラウドのセッションには PC の `~/.claude` と `CLAUDE.local.md` が持ち込まれず、PC の設定で有効にしたプラグインも使えない。
 
-- すべての作業で守る必要最低限の決まり: claude.ai の指示欄に貼る。
 - 共通のスキル: claude.ai で有効にする。
 - 共通の rules の分類: そのプロジェクトの `.claude/rules/<持ち主>/<リポジトリ名>/<分類>/` へ写す。
 - そのプロジェクトで必ず守る決まり: `CLAUDE.md` か `.claude/rules/` に書く。
