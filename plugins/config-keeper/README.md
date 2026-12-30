@@ -14,6 +14,7 @@ Claude への指示(rules、skills、plugins、hooks、settings)を、決まり�
 | --- | --- |
 | `manage-config` | 管理: 置き場所を決めて、決まりやスキル、プラグインを追加・変更・移動・片付けるとき |
 | `scaffold-plugin` | 作成: 新しいプラグインやスキルのファイルを、ひな形から作るとき |
+| `write-docs` | 文章: 資料、説明の文書、図、決まりの文章を作る・直すとき |
 | `audit-config` | 点検: 置き場所の間違い、重複、矛盾、不要なものを調べるとき(報告のみ) |
 
 プラグインを作るときは、`plugins/` を置きたいフォルダで Claude Code を開き、「〇〇するプラグインを作って」と頼むか、`/config-keeper:scaffold-plugin` を実行します。一般的な作り方(フック、MCP、サブエージェントなど)は、入っていれば `plugin-dev@claude-plugins-official` を使います。なくても動きます。

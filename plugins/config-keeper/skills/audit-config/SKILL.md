@@ -9,24 +9,25 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings 
 
 ## 手順
 1. 次を読む。ないものは「なし」とする。
-   - プロジェクト: `CLAUDE.md`、`.claude/`(rules、skills、settings.json)、`plugins/`、`.claude-plugin/marketplace.json`、`.gitignore`
-   - `~/.claude` は、頼まれた場合だけ読む。認証情報のファイルは読まない。
-2. 次の観点で確かめる。基準は `manage-config` の表と references にある。
-   - フォルダの構成や名前が `manage-config` の references/structure.md と違う。空のフォルダがある。`references/`(読んで判断に使う)と `assets/`(出力に使う・コピーする)の置き分けが違う。
-   - `CLAUDE.md` の置き場所が違う。2つある。200行以上ある。
+   - プロジェクト: `CLAUDE.md`、`AGENTS.md`、`.claude/`、`plugins/`、`.claude-plugin/marketplace.json`、`README.md`、`references/`、`.gitignore`、git の作者情報
+   - 手元に `claude-rules` があれば、共通の決まりとの重複を比べるために読む。
+   - `~/.claude` は、頼まれた場合か、指示が効かない原因を調べる場合に読む。認証情報のファイルは読まない。読んでいない範囲の項目は「未確認」にする。
+2. 次の観点で確かめる。基準は `${CLAUDE_PLUGIN_ROOT}/skills/manage-config/` の `SKILL.md` の表と、`references/` の `structure.md`、`writing.md`、`procedures.md`、`git-and-secrets.md` を読んで使う。プラグインと一覧があれば `claude plugin validate <path>` も実行する。
+   - フォルダの構成や名前が `structure.md` と違う。空のフォルダがある。`references/`(読んで判断に使う)と `assets/`(出力に使う・コピーする)の置き分けが違う。
+   - `CLAUDE.md` の置き場所が違う。プロジェクト直下と `.claude/` の両方にある。200行以上ある。
    - 推奨でない場所にファイルがある(`.claude/CLAUDE.md`、`AGENTS.md` だけの指示、`.claude/commands/`、プラグインの `commands/`、`~/.claude/` の直下の `skills/` `agents/` `workflows/` `output-styles/` `themes/`)。推奨の場所へ移す案を出す。
-   - 同じ内容が2か所にある(references/procedures.md の「直す」にある写しは、正本と同じかを確かめる)。内容が食い違う。経緯を知らないと分からない文がある(安全上の禁止は除く)。Markdown の本文で、URL の直後に空白なしで文字が続く。
+   - 同じ内容が2か所にある(`procedures.md` の「直す」にある写しは、正本と同じかを確かめる)。内容が食い違う。経緯を知らないと分からない文がある(安全上の禁止は除く)。Markdown の本文で、URL の直後に空白なしで文字が続く。
    - 書かれているファイルやコマンドが存在しない。
    - 共通の決まりやプラグインが、個人のファイルを取り込み先にある前提にしている。必要な個人のファイルに、ひな形と作る手順がない。セキュリティに関わる情報がリポジトリに入っている(置き場所は `~/Claude/Local/`)。`@` で常に読み込むファイルに秘密の値がある。
    - プラグインに rules がある。一覧とフォルダが合わない。追加で要るソフト(言語、ライブラリを含む)が README の前提ソフトに書かれていない。Python を使うスキルに、手順の最初の有無の確認と、ないときの対処(入手先を案内して止まる、勝手にインストールしない、開き直して再確認、別の言語で書き直さない)がない。Python 以外のスクリプトがある。
-   - 使っていないスキルやプラグイン。長すぎる rules。`claude-rules` の rules が分類のフォルダに入っていない。プロジェクトへ写した分類が正本と違う。同じ分類が `~/.claude` とプロジェクトの両方にある。
-   - パスワードやトークンらしい文字列、秘密鍵、`.env`。
-   - 個人情報(氏名、メールアドレスなど)、ユーザー名を含むパス。画像、`plugin.json` や一覧の作者名、git の作者情報と履歴も確かめる。基準は `manage-config` の git-and-secrets。
+   - 使っていないスキルやプラグイン。200行以上の rules。一時の指示や固有の決まりが共通の置き場所にある。条件や行動があいまいで、読み手によって行動が変わる文がある。`claude-rules` の `user/CLAUDE.md` が `user/instructions.md` と同じ内容を繰り返している。
+   - Git で管理しているファイルにある、パスワードやトークンらしい文字列、秘密鍵。Git で管理されている、または `.gitignore` に入っていない `.env`(Git に入れていない `.env` は問題にしない)。
+   - 個人情報(氏名、メールアドレスなど)、ユーザー名を含むパス。画像、`plugin.json` や一覧の作者名、git の作者情報と履歴も確かめる。基準は `git-and-secrets.md`。
    - どの項目も、値は報告に書かず、場所と種類だけを示す。
 3. 「場所 / 問題 / 直し方の案」の表で、影響が大きい順に報告する。確認できなかったことも書く。問題がなければ、ないと伝える。
 
-## 利用者が実行できる確認コマンド
-必要に応じて案内する(自分では実行できないものがある)。
+## 利用者に頼む確認コマンド
+必要に応じて案内する。
 
 | コマンド | 分かること |
 | --- | --- |
@@ -36,6 +37,5 @@ description: rules、CLAUDE.md、スキル、プラグイン、hooks、settings 
 | `/skill-doctor` | スキルごとの読み込み量と使用回数(2.1.252 以降) |
 | `/hooks` | 設定されている hooks |
 | `/plugin` | 入っているプラグインと有効・無効 |
-| `claude plugin validate <path>` | プラグインと一覧の形式 |
 
 点検の目安は月に1回と、プラグインやスキルを足した後。

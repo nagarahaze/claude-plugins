@@ -10,10 +10,12 @@
 
 載っていても、**空のフォルダは作らない。** 入れるものができたときに作る。
 
+目次: 決め方 / プラグインのリポジトリ / プラグインの中 / スキルの中 / プロジェクト / ユーザー(`~/.claude/`) / 自分だけのフォルダ(`~/Claude/Local/`) / 共通の決まりのリポジトリ(`claude-rules`、使う場合) / 独自の名前を足す条件 / 公式の仕様を確認するとき
+
 ## 決め方
 1. Claude と Agent Skills の標準の名前を使う。
 2. 標準にない場所が必要なときも、同じ意味の標準の名前を使う(資料は `references/`、ひな形と素材は `assets/`、実行するコードは `scripts/`)。
-3. `rules/` という名前は `.claude/rules/`、`~/.claude/rules/`、`claude-rules` の `rules/` にだけ使う。
+3. `rules/` という名前は `.claude/rules/`、`~/.claude/rules/` にだけ使う。
 4. Claude に読ませない作業用と退避は、先頭に `_` を付ける。
 
 ## プラグインのリポジトリ
@@ -60,6 +62,7 @@
 | `assets/` | 標準 | 出力に使うひな形、画像、データ |
 | `evals/` | 標準 | 評価の問題を置くフォルダ |
 | └ `evals.json` | 標準 | skill-creator で使う評価の問題 |
+| └ `files/` | 標準 | 評価で入力に使うファイル |
 
 置き分け: Claude が読んで判断に使うものは `references/`、出力にそのまま使う・コピーするものは `assets/`。見本も同じ基準でどちらかに置く。
 
@@ -119,8 +122,8 @@
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
-| `user/CLAUDE.md` | 独自 | 共通の決まり(`~/.claude/CLAUDE.md` から読み込む) |
-| `rules/` | 独自 | テーマ別の決まり(あるときだけ作る)。分類ごとのフォルダ(`rules/<分類>/`)に分け、使う分類と置き先を選ぶ。自分のすべてのプロジェクトで使う分類は `~/.claude/rules/<持ち主>/<リポジトリ名>/<分類>`(例: `nagarahaze/claude-rules/<分類>`)をリンク(Windows はジャンクション)にする。特定のプロジェクトで使う分類は `.claude/rules/<分類>/` へ写す |
+| `user/instructions.md` | 独自 | 常に守る短い共通の決まり(claude.ai の指示欄にも貼る) |
+| `user/CLAUDE.md` | 独自 | `instructions.md` を取り込み、Claude Code だけの決まりを足す(`~/.claude/CLAUDE.md` から読み込む) |
 | `assets/` | 独自 | ひな形を置くフォルダ |
 | └ `project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | └ `user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |

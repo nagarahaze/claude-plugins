@@ -6,10 +6,10 @@
 
 | プラグイン | 内容 |
 | --- | --- |
-| `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成 |
+| `config-keeper` | rules、skills、plugins などの管理と点検、プラグインのひな形の作成、資料と決まりの書き方 |
 | `dev-flow` | 質問、仕様、分割、検査の順に開発を進める |
 
-![全体図。Claude が読むファイルの場所と、claude-rules、claude-plugins との関係](references/overview.svg)
+![全体図。claude-rules と claude-plugins の内容が、ローカルの Code、claude.ai のチャット、クラウドの Code へ届く経路](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -21,10 +21,16 @@
 
 このリポジトリのプラグインは、ほかに追加のソフトを使いません。スクリプトを持つプラグインは Python にそろえ、その README に前提として書きます。Python がないときは、スキルが入手先(<https://www.python.org/downloads/>)を案内して止まり、勝手にインストールしません。入れた後はアプリや端末を開き直してください。各プラグインの `README.md` にも書いています。
 
-## 使い方
-clone は要りません。Claude Code に GitHub のリポジトリを一覧(marketplace)として追加します。コマンドは Windows(PowerShell)、macOS(zsh)、Linux(bash)で同じです。ユーザー設定(`~/.claude`)が変わります。
+## claude.ai で使う
+1. 左のメニューの「Customize」を開きます(<https://claude.ai/customize>)。
+2. 「Plugins」タブで「Add」→「Add marketplace」を選び、`nagarahaze/claude-plugins` を入力します([公式](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))。
+3. 使うプラグインを追加します。
+4. claude.ai の Settings の個人向けの指示欄に、[claude-rules の `user/instructions.md`](https://github.com/nagarahaze/claude-rules/blob/main/user/instructions.md) の中身を貼ります。
 
-追加と更新で認証が必要な場合は、先に GitHub の認証を済ませます。HTTPS なら `gh auth login` と `gh auth setup-git`([GitHub CLI](https://cli.github.com/))、SSH ならパスフレーズの入力なしで使える鍵を用意します。自動更新も、保存した同じ認証を使います。
+claude.ai で有効にしたスキルとプラグインは、同じアカウントでサインインした Claude Code(2.1.273 以降)に、起動時に同期されます([公式](https://claude.com/changelog/claude-code-syncs-skills-and-plugins))。クラウドのセッションは、claude.ai で有効にしたスキルを読み込みます([公式](https://code.claude.com/docs/en/cloud-environments))。同じプラグインは、claude.ai からの同期か、下の Claude Code への追加の、どちらか一方で入れます。
+
+## Claude Code に直接入れる
+clone は要りません。Claude Code に GitHub のリポジトリを一覧(marketplace)として追加します。コマンドは Windows(PowerShell)、macOS(zsh)、Linux(bash)で同じです。ユーザー設定(`~/.claude`)が変わります。
 
 `claude` が見つからない場合は、`claude` の代わりに次を入力します。
 
@@ -86,7 +92,7 @@ claude plugin marketplace add ./
 このフォルダがプラグインの読み込み元になります。移動や削除の前に一覧を外します。編集は、Claude を開き直すか `/reload-plugins` で取り込みます。インストールせずに試す場合は `claude --plugin-dir ./plugins/<plugin-name>` を使います。
 
 ## 確認した範囲
-Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って確かめました。手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除と、GitHub からの追加、プラグインのインストール、一覧の更新は動きました。**GitHub から入れたプラグインの `plugin update`、macOS と Linux、`disable` と `enable`、`/plugin` での操作、デスクトップアプリで読み込まれることは未確認です。**
+Windows の Claude Code 2.1.357 で、一時的な設定フォルダを使って確かめました。手元のフォルダを使った追加、インストール、一覧、更新、アンインストール、一覧の削除と、GitHub からの追加、プラグインのインストール、一覧の更新は動きました。**claude.ai への追加と同期、GitHub から入れたプラグインの `plugin update`、macOS と Linux、`disable` と `enable`、`/plugin` での操作は未確認です。**
 
 ## 構成
 区分は、標準(公式の仕様にある)、慣例(広く使う名前)、独自(このリポジトリで決めた)です。
